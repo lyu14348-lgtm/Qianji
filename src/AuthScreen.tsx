@@ -42,6 +42,7 @@ export function AuthScreen({ loading, onAuthenticated }: { loading: boolean; onA
   return <main className="auth-shell">
     <WindowBar />
     <nav className="auth-navigation" aria-label={t("账号导航", "Account navigation")}>
+      {import.meta.env.MODE === "android" && mode === "login" && <a href="/change-server">{t("服务器连接","Server")}</a>}
       {mode !== "login" && <button className="auth-back" disabled={busy} onClick={() => { if (mode === "register" && step > 0) { setStep(0); setCode(""); setVisible(false); setError(""); setPassword(""); setTicket(""); } else switchMode("login"); }} aria-label={t("返回", "Back")}><ArrowLeft size={22} /></button>}
       <select className="language-switch" aria-label="Language" value={language} onChange={e => setLanguage(e.target.value as "zh-CN" | "en")}><option value="zh-CN">简体中文</option><option value="en">English</option></select>
     </nav>

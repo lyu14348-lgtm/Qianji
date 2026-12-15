@@ -1,0 +1,390 @@
+/* Android counterparts of the ArkUI builders in Index.ets and AgentProfile.ets. */
+.android body,
+.android .app-shell,
+.android .standalone,
+.android .chat-pane,
+.android .conversation-pane,
+.android .chat-header,
+.android .auth-shell,
+.android .message-log {
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.android .auth-navigation a,
+.android .personal-header a {
+  color: var(--phone-link);
+  font-size: 14px;
+  text-decoration: none;
+  padding: 10px;
+}
+.android .auth-card {
+  background: none;
+  box-shadow: none;
+  border: none;
+  padding: 8px 24px 28px;
+  width: 100%;
+  max-width: 490px;
+}
+.android .auth-card input {
+  height: 48px;
+  border-radius: 12px;
+  background-color: var(--surface);
+}
+.android .auth-submit {
+  border-radius: 24px;
+  height: 48px;
+}
+.android .auth-brand {
+  width: 40px;
+  height: 40px;
+}
+.android .auth-card h1 {
+  font-size: 28px;
+}
+.android .auth-tagline,
+.android .connection-note {
+  display: none;
+}
+.android .conversation-pane > header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px 8px;
+  padding: 16px 16px 10px;
+  height: auto;
+  background: transparent;
+  border: 0;
+}
+.android .conversation-pane .mobile-title,
+.android .personal-header h1 {
+  font-size: 28px;
+  margin: 0 0 0 4px;
+  line-height: 44px;
+}
+.android .date-divider {
+  display: none;
+}
+.android .avatar.human {
+  background: var(--surface);
+  color: var(--phone-link);
+}
+.android .message-shortcuts {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  gap: 8px;
+}
+.android .message-shortcuts .icon-button {
+  height: 44px;
+  width: 44px;
+  border-radius: 50%;
+  color: var(--phone-link);
+  background: var(--surface);
+}
+.android .conversation-pane > header .search-field {
+  grid-column: 1/-1;
+  grid-row: 2;
+  height: 44px;
+  border: 0;
+  border-radius: 15px;
+  background: var(--surface);
+  padding: 0 14px;
+  box-shadow: none;
+}
+.android .search-field input {
+  font-size: 15px;
+}
+.android .conversation-list {
+  padding: 0 8px;
+}
+.android .conversation {
+  padding: 12px;
+  gap: 12px;
+  min-height: 72px;
+  margin-bottom: 2px;
+  border-radius: 18px;
+  background: transparent;
+  border: none;
+}
+.android .conversation .avatar {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+}
+.android .avatar img {
+  filter: none;
+}
+.android .avatar.group svg,
+.android .composer-tools .icon-button svg,
+.android .mobile-nav svg,
+.android .send-button > * {
+  display: none;
+}
+.android .avatar.group:before,
+.android .composer-tools .icon-button:before,
+.android .send-button:before,
+.android .mobile-nav button > span:before {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 24px;
+  mask: var(--glyph) center/contain no-repeat;
+  -webkit-mask: var(--glyph) center/contain no-repeat;
+  background-color: currentColor;
+}
+.android .avatar.group {
+  --glyph: url(/harmony/group.svg);
+  background: var(--selected);
+  color: var(--phone-link);
+}
+.android .conversation-copy {
+  gap: 7px;
+  position: relative;
+}
+.android .conversation-line strong {
+  font-size: 16px;
+  font-weight: 500;
+}
+.android .conversation-line:has(b) strong {
+  font-weight: 700;
+}
+.android .conversation-line time {
+  font-size: 12px;
+  color: var(--muted);
+}
+.android .conversation-unread {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+.android .conversation-copy:has(b) .conversation-preview {
+  padding-right: 34px;
+  color: var(--text);
+}
+.android .conversation-preview {
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--muted);
+}
+.android .mobile-nav {
+  height: 72px;
+  padding: 6px 12px;
+  background: var(--surface);
+  gap: 6px;
+  border: 0;
+}
+.android .mobile-nav button {
+  flex: 1;
+  border-radius: 16px;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+.android .mobile-nav button.active {
+  color: var(--phone-link);
+  background: var(--selected);
+}
+.android .mobile-nav button small {
+  font-size: 12px;
+}
+.android .mobile-nav button:nth-child(1) {
+  --glyph: url(/harmony/nav_messages.svg);
+}
+.android .mobile-nav button:nth-child(2) {
+  --glyph: url(/harmony/nav_notifications.svg);
+}
+.android .mobile-nav button:nth-child(3) {
+  --glyph: url(/harmony/nav_me.svg);
+}
+.android .chat-header {
+  min-height: 60px;
+  border: none;
+  padding: 0 10px;
+}
+.android .message {
+  gap: 9px;
+  margin-bottom: 14px;
+}
+.android .message .avatar {
+  height: 36px;
+  width: 36px;
+  flex: 0 0 36px;
+}
+.android .mine > .avatar {
+  display: none;
+}
+.android .message-meta,
+.android .message-meta strong,
+.android .message-meta time {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.android .message-content {
+  max-width: 82%;
+  min-width: 0;
+}
+.android .message-bubble {
+  background: var(--surface);
+  border-radius: 17px;
+  padding: 12px;
+  box-shadow: none;
+  color: var(--text);
+}
+.android .mine .message-bubble {
+  background: var(--selected);
+  color: var(--text);
+}
+.android .message-text {
+  font-size: 16px;
+  line-height: 24px;
+}
+.android .composer-section {
+  padding: 0 14px 12px;
+  background: var(--bg);
+  border: 0;
+}
+.android .composer {
+  background: var(--surface);
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  box-shadow: none;
+  padding: 0;
+}
+.android .composer textarea {
+  font-size: 16px;
+  min-height: 48px;
+  max-height: 140px;
+  padding: 12px 15px;
+}
+.android .execution-strip {
+  padding: 5px 6px 5px 12px;
+  background: var(--surface);
+  border-radius: 16px;
+  margin-bottom: 5px;
+}
+.android .composer-tools {
+  padding: 0 6px 6px;
+  min-height: 46px;
+  border: none;
+}
+.android .composer-tools > div {
+  gap: 12px;
+}
+.android .composer-tools .icon-button {
+  height: 36px;
+  width: 36px;
+  color: var(--phone-link);
+}
+.android .composer-tools .icon-button:first-of-type {
+  --glyph: url(/harmony/emoji.svg);
+}
+.android .composer-tools .icon-button:nth-of-type(2) {
+  --glyph: url(/harmony/attach.svg);
+}
+.android .composer-tools .send-button {
+  --glyph: url(/harmony/send.svg);
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  margin-left: auto;
+}
+.android .input-hint,
+.android .composer-footnote {
+  display: none;
+}
+.android .work[open] {
+  margin: auto;
+  max-width: 100%;
+  max-height: 100%;
+  width: min(100%, 600px);
+  height: 100dvh;
+  border: 0;
+  border-radius: 0;
+  background: var(--bg);
+  padding: 0;
+  --wk-gutter: 16px;
+}
+.android .work .wk-head {
+  position: relative;
+  flex-direction: column;
+  gap: 5px;
+  text-align: center;
+  padding: 18px 48px 14px;
+}
+.android .wk-head .avatar {
+  width: 76px;
+  height: 76px;
+  flex: 0 0 76px;
+}
+.android .wk-head h2 {
+  font-size: 20px;
+}
+.android .wk-head button {
+  position: absolute;
+  top: 14px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+}
+.android .work .wk-head > button:first-of-type {
+  left: auto;
+  right: 12px;
+}
+.android .work .wk-head > .avatar {
+  width: 76px;
+  min-width: 76px;
+  height: 76px;
+}
+.android .work .wk-head > button:last-child {
+  left: 12px;
+  right: auto;
+}
+.android .work .wk-tabs {
+  margin: 0 16px 14px;
+  padding: 4px;
+  gap: 3px;
+  border: 0;
+  border-radius: 20px;
+  background: #e3eaf4;
+}
+.android[data-mode="dark"] .work .wk-tabs {
+  background: #1b2d44;
+}
+.android .work .wk-tabs button {
+  flex-direction: column;
+  height: 50px;
+  gap: 3px;
+  border-radius: 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.android .work .wk-tabs button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--phone-link);
+}
+.android .work .wk-body {
+  flex: 1;
+}
+.android .personal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.android .standalone .settings-group,
+.android .profile-card {
+  border: 0;
+  border-radius: 18px;
+  box-shadow: none;
+  background: var(--surface);
+}

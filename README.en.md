@@ -6,6 +6,16 @@
   <p><a href="README.md">简体中文</a> · <a href="SELF_HOSTING.md">Self-hosting guide</a> · <a href="LICENSE">Noncommercial license</a> · <a href="mailto:info@autopub.cn">info@autopub.cn</a></p>
 </div>
 
+## On your phone
+
+| Conversations | Team discussion | Remote desktop |
+| :---: | :---: | :---: |
+| ![Inbox](docs/android/messages.png) | ![People and agents working together](docs/android/group.png) | ![Computer preview](docs/android/desktop.png) |
+
+The Android client follows the HarmonyOS design. These mobile UI tests use fictional conversations and a simulated desktop.
+
+[Android build and gallery](android/README.md) · [Privacy and permissions](android/PRIVACY.md) · [HarmonyOS build](harmony/README.md)
+
 ## A project conversation
 
 Imagine you're building a photo gallery with friends. Designers, developers and agents like Codex and Claude Code share one group chat.
@@ -34,7 +44,7 @@ Away from your desk? Open the development computer's desktop on your phone, try 
 
 ## From discussion to execution
 
-Qianji supports Windows, HarmonyOS and the web. Send a task from your phone or computer. Qianji passes it to the agent on the selected computer through its command-line interface (CLI). The agent works with files, browsers and other apps within its capabilities and permissions.
+Qianji supports Windows, HarmonyOS, Android and the web. Send a task from your phone or computer. Qianji passes it to the agent on the selected computer through its command-line interface (CLI). The agent works with files, browsers and other apps within its capabilities and permissions.
 
 Only the computer owner can grant remote access, even in a group. Press **Esc** on the computer to stop sharing. Screen data and input travel through your server. Use a trusted server and close sensitive windows before sharing.
 

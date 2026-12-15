@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">千机</string>
+    <string name="address">服务器地址</string>
+    <string name="tip">只连接你信任的服务器。连接前请核对完整地址。</string>
+    <string name="help">连接说明</string>
+    <string name="help_text">填写管理员提供的 HTTPS 地址，不用加 /api。手机和电脑连接同一个服务器后，消息和记忆才能同步。</string>
+    <string name="connect">连接</string>
+    <string name="invalid">请输入完整的 HTTPS 地址，不含路径、账号或参数。</string>
+    <string name="error">无法连接千机服务，请检查地址、证书和网络。</string>
+    <string name="disconnect">断开当前服务器</string>
+    <string name="leave">仅清除此设备的登录状态与本地网页数据，服务器上的项目和任务会保留。</string>
+</resources>

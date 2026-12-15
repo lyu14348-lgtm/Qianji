@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Qianji</string>
+    <string name="address">Server address</string>
+    <string name="tip">Use a server you trust. Check its full address before connecting.</string>
+    <string name="help">About connections</string>
+    <string name="help_text">Use the HTTPS root address without /api. Use the same server on your computer and phone to sync messages and memory.</string>
+    <string name="connect">Connect</string>
+    <string name="invalid">Enter an HTTPS origin without a path, credentials or parameters.</string>
+    <string name="error">Check your Qianji server address, certificate and network.</string>
+    <string name="disconnect">Disconnect server</string>
+    <string name="leave">Clear this device’s session and local site data? Projects and tasks remain on the server.</string>
+</resources>

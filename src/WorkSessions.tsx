@@ -4,7 +4,7 @@ import {
   X,
   Plus,
   CheckCircle,
-  ArrowClockwise,
+  ArrowClockwise, CaretLeft,
   ChatsCircle,
   Notebook,
   ShieldCheck,
@@ -19,6 +19,9 @@ import {
 import { api, ApiError } from "./api";
 import { AccountVault } from "./AccountVault";
 import { DeskShare } from "./DeskShare";
+import { lazy, Suspense } from "react";
+const PhoneDesk = import.meta.env.MODE === "android"
+  ? lazy(() => import("./android/PhoneDesk")) : null;
 import type { ExecutionTarget, Member } from "./types";
 import { useLanguage } from "./i18n";
 import { Avatar } from "./Avatar";
@@ -554,7 +557,7 @@ export function WorkSessions({
           <ArrowClockwise size={19} />
         </button>
         <button onClick={close} aria-label={t("关闭", "Close")}>
-          <X size={21} />
+          {import.meta.env.MODE === "android" ? <CaretLeft size={21}/> : <X size={21} />}
         </button>
       </div>
       <div
@@ -627,7 +630,8 @@ export function WorkSessions({
       )}
       <div className="wk-body" key={tab} aria-busy={busy}>
         {tab === "screen" && canShare && <DeskShare />}
-        {tab === "screen" && !canShare && <p>{t("在电脑上打开千机客户端，然后用同一账号在手机查看桌面。","Open Qianji on your computer and use the same account on your phone.")}</p>}
+        {tab === "screen" && PhoneDesk && <Suspense fallback={null}><PhoneDesk key={channelId + retry} channelId={channelId} en={en} /></Suspense>}
+        {tab === "screen" && !canShare && !PhoneDesk && <p>{t("在电脑上打开千机客户端，然后用同一账号在手机查看桌面。","Open Qianji on your computer and use the same account on your phone.")}</p>}
         {tab === "vault" && !canManageLogin && <p>{data?.group?
           t("密码仅在本人电脑的智能体私信中管理。","Manage passwords in a private chat on your computer."):
           t("请在本人电脑上选择对应项目，再管理密码。","Select a project on your own computer to manage passwords.")}</p>}

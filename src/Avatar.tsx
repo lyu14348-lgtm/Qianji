@@ -37,7 +37,7 @@ export function Avatar({
   ) : provider && ["codex", "antigravity", "qoder"].includes(provider) ? (
     <img
       className={provider === "antigravity" ? "" : "monochrome-logo"}
-      src={"/assets/" + provider + ".png"}
+      src={(import.meta.env.MODE === "android" ? "/harmony/" : "/assets/") + provider + ".png"}
       alt=""
     />
   ) : (

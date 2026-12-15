@@ -6,6 +6,16 @@
   <p><a href="#一次项目协作">协作示例</a> · <a href="SELF_HOSTING.md">自托管指南</a> · <a href="README.en.md">English</a> · <a href="LICENSE">非商业许可</a></p>
 </div>
 
+## 手机上的千机
+
+| 团队消息 | 人与 Agent 群聊 | 远程桌面 |
+| :---: | :---: | :---: |
+| ![项目与私信列表](docs/android/messages.png) | ![设计师与 Agent 协作](docs/android/group.png) | ![从 Agent 主页查看电脑](docs/android/desktop.png) |
+
+安卓版沿用鸿蒙端的界面设计。上图来自安卓界面测试，成员、对话和桌面均为演示内容。
+
+[Android 构建与更多截图](android/README.md) · [隐私与权限](android/PRIVACY.md) · [HarmonyOS 构建](harmony/README.md)
+
 ## 一次项目协作
 
 假设你和几位朋友正在做一个相册应用。把设计师、开发者和 Codex、Claude Code 等 Agent 拉进同一个项目群，就可以这样协作。
@@ -34,7 +44,7 @@
 
 ## 从讨论到执行
 
-千机支持 Windows、HarmonyOS 和 Web。团队成员可以从手机或电脑发起任务。千机通过命令行接口（CLI）把任务交给指定电脑上的 Agent，由它在授权范围内操作文件、浏览器或其他软件。具体能力取决于本机安装的 Agent 和系统权限。
+千机支持 Windows、HarmonyOS、Android 和 Web。团队成员可以从手机或电脑发起任务。千机通过命令行接口（CLI）把任务交给指定电脑上的 Agent，由它在授权范围内操作文件、浏览器或其他软件。具体能力取决于本机安装的 Agent 和系统权限。
 
 远程控制由电脑所有者管理。群成员需要本人授权，群主不能代替设备所有者授权。在电脑上按 **Esc** 可随时停止共享。
 
@@ -57,6 +67,7 @@ npm run dev
 | 运行代码测试 | `npm test` |
 | 运行界面测试 | 安装 Chrome，构建网页后运行 `npm run test:ui` |
 | 构建未签名的鸿蒙客户端 | 阅读 [HarmonyOS 构建说明](harmony/README.md) |
+| 构建 Android 调试包 | 准备好 [Android 开发环境](android/README.md) 后运行 `npm run build:android` |
 
 ## 让手机和电脑连到一起
 

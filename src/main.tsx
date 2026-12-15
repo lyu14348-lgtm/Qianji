@@ -13,3 +13,8 @@ import.meta.hot?.dispose(() => root.unmount());
 import "./settings.css";
 
 import "./themes.css";
+
+if (import.meta.env.MODE === "android") {
+  document.documentElement.classList.add("android");
+  void import("./android/mobile");
+}

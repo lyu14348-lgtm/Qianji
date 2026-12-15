@@ -1,0 +1,16 @@
+/.gradle/
+/local.properties
+/build/
+/app/build/
+/ui-dist/
+/app/src/main/res/drawable-nodpi/brand_logo.png
+*.apk
+*.aab
+*.jks
+*.keystore
+*.iml
+captures/
+.externalNativeBuild/
+.kotlin/
+.gradle/
+*.hprof

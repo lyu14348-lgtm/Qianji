@@ -9,7 +9,7 @@ export async function registerClientDevice() {
   const desktop = await window.threeBodyDesktop?.device();
   const ua = navigator.userAgent,
     mobile = /Mobile|Android|iPhone|Harmony/i.test(ua);
-  const platform = /Harmony/i.test(ua)
+  const platform = import.meta.env.MODE === "android" ? "Android" : /Harmony/i.test(ua)
     ? "HarmonyOS browser"
     : /Windows/i.test(ua)
       ? "Windows browser"
@@ -23,6 +23,6 @@ export async function registerClientDevice() {
     name: desktop?.name || platform,
     clientVersion: desktop ? desktop.clientVersion : version,
     platform: desktop?.platform || platform,
-    kind: desktop ? "desktop" : mobile ? "mobile" : "browser",
+    kind: desktop ? "desktop" : mobile || platform === "Android" ? "mobile" : "browser",
   });
 }

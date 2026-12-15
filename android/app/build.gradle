@@ -1,0 +1,27 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'org.example.qianji.android'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'org.example.qianji.android'
+        minSdk 28
+        targetSdk 36
+        versionCode 2132
+        versionName '0.22.3'
+    }
+    buildFeatures { buildConfig = true }
+    sourceSets.main.assets.srcDir('../ui-dist')
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+tasks.register('verifyMobileUI') {
+    doLast {
+        if (!file('../ui-dist/index.html').exists())
+            throw new GradleException('Run npm run build:android-ui from the repository root first.')
+    }
+}
+preBuild.dependsOn verifyMobileUI

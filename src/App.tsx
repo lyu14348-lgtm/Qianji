@@ -949,6 +949,24 @@ export default function App() {
     setChannelId(null);
     applyAppearance(initialAppearance);
   }
+  useEffect(() => {
+    if (import.meta.env.MODE !== "android") return;
+    function back(event: Event) {
+      if (event.defaultPrevented) return;
+      const modal = Array.from(document.querySelectorAll<HTMLDialogElement>("dialog[open]")).at(-1);
+      if (modal) {
+        if (modal.dispatchEvent(new Event("cancel", { cancelable: true }))) modal.close();
+      } else if (document.querySelector<HTMLButtonElement>(".auth-back")) {
+        document.querySelector<HTMLButtonElement>(".auth-back")?.click();
+      } else if (sheet) backSheet();
+      else if (mobileChat) setMobileChat(false);
+      else if (page !== "messages") setPage("messages");
+      else return;
+      event.preventDefault();
+    }
+    window.addEventListener("qianji-back",back);
+    return () => window.removeEventListener("qianji-back",back);
+  }, [sheet, sheetTrail, mobileChat, page]);
   function backSheet() {
     setSheet(sheetTrail[sheetTrail.length - 1] || null);
     setSheetTrail((old) => old.slice(0, -1));
@@ -1837,6 +1855,7 @@ export default function App() {
           <div className="settings-content">
             <header className="personal-header">
               <h1>{tr("我")}</h1>
+              {import.meta.env.MODE === "android" && <a href="/change-server">{language==="en"?"Server":"服务器连接"}</a>}
             </header>
             <button
               className="profile-card glass"

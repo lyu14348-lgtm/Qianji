@@ -1,0 +1,68 @@
+/** Official command surfaces. A catalog entry never grants execution permission. */
+export const providerCatalog = Object.freeze([
+  {
+    id: "codex",
+    name: "Codex",
+    command: "codex",
+    adapter: "codex_appserver",
+    protocol: "app-server",
+    docs: "https://developers.openai.com/codex/app-server",
+  },
+  {
+    id: "antigravity",
+    name: "Antigravity",
+    command: "agy",
+    adapter: "acp",
+    protocol: "ACP",
+    docs: "https://antigravity.google/docs/cli/acp/",
+  },
+  {
+    id: "qoder",
+    name: "Qoder",
+    command: "qodercli",
+    adapter: "qoder_sdk",
+    protocol: "Qoder SDK",
+    docs: "https://docs.qoder.com/cli/overview",
+  },
+  {
+    id: "claude",
+    name: "Claude Code",
+    command: "claude",
+    adapter: "claude_print",
+    protocol: "stream-json",
+    docs: "https://code.claude.com/docs/en/cli-reference",
+  },
+  {
+    id: "qwen",
+    name: "Qwen Code",
+    command: "qwen",
+    adapter: "acp",
+    protocol: "ACP",
+    docs: "https://qwenlm.github.io/qwen-code-docs/",
+  },
+  {
+    id: "kimi",
+    name: "Kimi CLI",
+    command: "kimi",
+    adapter: "acp",
+    protocol: "ACP",
+    docs: "https://moonshotai.github.io/kimi-cli/en/reference/kimi-acp.html",
+  },
+  {
+    id: "cursor",
+    name: "Cursor CLI",
+    command: "cursor-agent",
+    adapter: "cursor_print",
+    protocol: "stream-json",
+    docs: "https://cursor.com/docs/cli/overview",
+  },
+  {
+    id: "deepseek",
+    name: "DeepSeek Harness",
+    command: "dsh",
+    adapter: "acp",
+    protocol: "ACP",
+    docs: "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cli-help.md",
+  },
+]);
+export const providerIds = Object.freeze(providerCatalog.map((p) => p.id));

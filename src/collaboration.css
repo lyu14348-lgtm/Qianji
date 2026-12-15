@@ -1,0 +1,64 @@
+.collaboration-panel {
+  padding: 16px 0 24px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.collaboration-panel .section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.collaboration-panel .section-heading small,
+.collaboration-panel .plan-node > small {
+  color: var(--muted);
+}
+.collaboration-panel fieldset {
+  margin: 12px 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.collaboration-panel legend {
+  font-size: 13px;
+  color: var(--muted);
+}
+.collaboration-panel details > summary {
+  cursor: pointer;
+  padding: 12px 0;
+  overflow-wrap: anywhere;
+}
+.collaboration-panel .policy-limits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+}
+.collaboration-panel .plan-card {
+  margin-top: 12px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.collaboration-panel .plan-node {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  overflow-wrap: anywhere;
+}
+.collaboration-panel .plan-node > small {
+  display: block;
+  margin-top: 5px;
+}
+.collaboration-panel .plan-node p {
+  white-space: pre-wrap;
+  margin: 8px 0;
+}
+.public-help-panel h4 { margin-bottom: 8px; }
+.public-help-panel .help-checkpoint { white-space: pre-wrap; overflow-wrap: anywhere; }
+.public-help-panel ul { color: var(--muted); font-size: 13px; padding-left: 20px; }
+.help-decision { padding: 12px 0 18px; }
+@media (max-width: 420px) {
+  .collaboration-panel .policy-limits {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

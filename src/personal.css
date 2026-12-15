@@ -1,0 +1,194 @@
+.personal {
+  container: personal / inline-size;
+}
+.personal .settings-content {
+  max-width: 960px;
+  margin-inline: auto;
+  padding: clamp(22px, 4cqw, 44px) clamp(18px, 4cqw, 42px) 36px;
+}
+.personal-header h1 {
+  font-size: 26px;
+  margin: 0 0 20px;
+}
+.personal .profile-card {
+  width: 100%;
+  margin: 0;
+  padding: 20px 24px;
+  background:
+    linear-gradient(105deg, rgba(var(--accent-rgb), 0.08), transparent),
+    var(--surface);
+  border: 1px solid var(--line);
+  text-align: start;
+  box-shadow: none;
+}
+.personal .profile-card:hover,
+.personal .settings-row:hover {
+  background-color: var(--selected);
+}
+.profile-identity {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.profile-identity strong {
+  font-size: 20px;
+}
+.profile-identity > span,
+.profile-edit {
+  font-size: 13px;
+  color: var(--muted);
+}
+.personal .profile-card > svg:last-child {
+  margin: 0 0 0 -8px;
+  color: var(--muted);
+  flex: none;
+}
+.personal-sections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 24px;
+}
+.personal-sections > section {
+  min-width: 0;
+}
+.personal-sections h2 {
+  font-weight: 600;
+  font-size: 14px;
+  margin: 0 0 10px 4px;
+}
+.personal .settings-row {
+  padding: 14px 17px;
+  gap: 14px;
+  border-bottom: 0;
+}
+.personal .settings-row > .setting-symbol {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: rgba(var(--accent-rgb), 0.11);
+}
+.personal .settings-row small {
+  max-width: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.45;
+  margin-top: 4px;
+}
+.personal .settings-row[data-setting="software"] .setting-symbol {
+  color: white;
+  background: var(--accent);
+}
+.personal .settings-row[data-setting="devices"] .setting-symbol,
+.personal .settings-row[data-setting="memory"] .setting-symbol {
+  color: #8961d6;
+  background: rgba(146, 105, 226, 0.13);
+}
+.personal .settings-row[data-setting="agents"] .setting-symbol,
+.personal .settings-row[data-setting="friends"] .setting-symbol {
+  color: #1b997d;
+  background: rgba(29, 165, 136, 0.13);
+}
+.personal .settings-row[data-setting="appearance"] .setting-symbol {
+  color: #d47834;
+  background: rgba(225, 137, 67, 0.12);
+}
+.personal :is(.settings-row, .profile-card):focus-visible,
+.computer-access button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+.personal .version-label {
+  font-size: 12px;
+}
+.personal .logout.text-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 22px auto 0;
+  gap: 8px;
+  min-height: 44px;
+}
+:root:not([data-mode="dark"])
+  :is(.personal, .computer-access, .device-settings) {
+  --muted: #53657e;
+}
+:root[data-mode="dark"] :is(.personal, .computer-access, .device-settings) {
+  --muted: #b1c0d4;
+}
+.detail-sheet > header h2 {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.detail-sheet > header > .icon-button:first-child {
+  margin-inline: -10px 6px;
+}
+.detail-sheet > header > .icon-button:last-child {
+  margin-right: -8px;
+}
+@container personal (max-width: 714px) {
+  .personal-sections {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 20px;
+  }
+  .personal .profile-card {
+    padding: 16px;
+    gap: 12px;
+  }
+  .personal .profile-identity strong {
+    font-size: 18px;
+  }
+  .personal .settings-row {
+    padding: 13px 14px;
+  }
+  .personal .profile-edit {
+    font-size: 12px;
+  }
+}
+@media (min-width: 761px) {
+  .detail-sheet:is([data-sheet="devices"], [data-sheet="software"]) {
+    width: min(528px, 90vw);
+  }
+}
+.app-shell .interface-update {
+  position: fixed;
+  z-index: 16;
+  right: 18px;
+  top: 52px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  max-width: calc(100vw - 36px);
+  background: var(--overlay);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 12px 36px #081a3926;
+  -webkit-app-region: no-drag;
+}
+.interface-update strong {
+  color: var(--text);
+  font-size: 15px;
+}
+.interface-update button {
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: var(--text);
+  white-space: nowrap;
+}
+.interface-update button:hover {
+  background: var(--selected);
+}
+.interface-update button:last-child {
+  background: color-mix(in srgb, var(--accent) 88%, black);
+  color: white;
+}

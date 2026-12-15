@@ -1,0 +1,297 @@
+/* The same approval card appears in Notifications and folder settings. */
+:is(.computer-access, .computer-approvals, .device-settings) {
+  --computer-secondary: color-mix(in srgb, var(--muted) 66%, var(--text));
+  --computer-action: color-mix(in srgb, var(--accent) 75%, var(--text));
+}
+:root[data-mode="dark"]
+  :is(.computer-access, .computer-approvals, .device-settings) {
+  --computer-action: color-mix(in srgb, var(--accent) 37%, var(--text));
+}
+.computer-approvals .computer-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.computer-approvals .computer-actions {
+  gap: 8px;
+}
+.computer-approvals .computer-actions button {
+  min-height: 42px;
+  padding: 8px 14px;
+}
+.computer-approvals .operation-target {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--computer-secondary);
+}
+.operation-target svg {
+  color: var(--computer-action);
+}
+.operation-preview > strong {
+  display: block;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.operation-preview > span,
+.device-settings .device-intro p,
+.device-settings .device-card p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--computer-secondary);
+}
+.computer-approvals .operation-preview p {
+  margin: 10px 0 0;
+  border-left: 3px solid #d18a34;
+  background: #f3941612;
+  padding: 8px 11px;
+  border-radius: 4px 10px 10px 4px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.computer-approvals .operation-review {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  color: var(--computer-action);
+  background: rgba(var(--accent-rgb), 0.08);
+  border-radius: 12px;
+  font-weight: 600;
+}
+.computer-approvals .operation-review[aria-expanded="true"] {
+  color: var(--computer-secondary);
+  background: var(--panel);
+  font-weight: 400;
+}
+.computer-approvals .operation-review[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+.computer-approvals .operation-approval .computer-actions button {
+  flex: 1;
+}
+.computer-approvals .operation-approval .permission-details pre {
+  font:
+    12px/1.6 Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  max-height: min(28dvh, 180px);
+  overflow: auto;
+  margin: 4px 0;
+  background: var(--panel);
+}
+/* Show the decision before the history metadata, with no change to other notices. */
+.notice-history .notice-detail-content > .computer-approvals {
+  order: -1;
+  gap: 12px;
+}
+.notice-history .notice-detail:has(.computer-approvals) .notice-detail-nav {
+  margin-bottom: 12px;
+}
+.notice-history .notice-detail-content:has(.computer-approvals) > .notice-hero {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+:is(.computer-access, .computer-approvals, .device-settings)
+  .permission-details {
+  padding: 0;
+  min-width: 0;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.permission-details > summary {
+  cursor: pointer;
+  width: fit-content;
+  padding: 7px 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--computer-action);
+}
+.permission-details > code {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--panel);
+  color: var(--text);
+  white-space: pre-wrap;
+}
+.computer-access .access-presets > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.computer-access .access-presets button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 68px;
+  line-height: 1.35;
+  padding: 9px 5px;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+.computer-access .access-presets button svg {
+  color: var(--computer-action);
+}
+.computer-access .access-presets button[aria-pressed="true"] {
+  color: var(--computer-action);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.computer-access .access-option small,
+.computer-access .scope-note,
+.computer-access .access-row-copy small {
+  color: var(--computer-secondary);
+}
+.computer-access
+  :is(
+    .access-heading,
+    .access-location,
+    .access-row,
+    .software-scope,
+    .access-activity
+  ) {
+  overflow-wrap: anywhere;
+}
+.computer-access .access-row .access-status {
+  max-width: 36%;
+  white-space: normal;
+}
+.device-settings,
+.device-settings .paired-computers {
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  gap: 14px;
+}
+.device-settings .device-intro h3 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+.device-settings
+  :is(.device-card, .workspace-card, .device-card > div, .toggle-row span) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.device-settings .device-card {
+  gap: 12px;
+  padding: 15px;
+  align-items: flex-start;
+}
+.device-settings .device-card > svg {
+  margin-top: 2px;
+}
+.device-settings .device-card small {
+  font-size: 12px;
+  line-height: 1.6;
+}
+.device-settings .device-card .text-button {
+  font-size: 13px;
+  margin: 0;
+  min-height: 36px;
+}
+.device-settings .device-card .text-button + .text-button {
+  margin-left: 12px;
+}
+.device-settings .device-presence {
+  white-space: nowrap;
+  padding: 4px 9px;
+  border-radius: 14px;
+  font-size: 12px;
+  color: var(--computer-secondary);
+  background: var(--line);
+}
+.device-settings .device-presence[data-online="true"] {
+  color: #147456;
+  background: #209c7d19;
+}
+:root[data-mode="dark"] .device-settings .device-presence[data-online="true"] {
+  color: #66d5b0;
+}
+.execution-picker .computer-option-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+.execution-picker .computer-option-title small {
+  margin: 0;
+  white-space: nowrap;
+  font-size: 11px;
+}
+.execution-picker .computer-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 9px;
+  background: var(--panel);
+  color: var(--execution-muted);
+  margin: 6px 3px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+}
+.execution-picker .computer-search:focus-within {
+  border-color: var(--accent);
+}
+.execution-picker .computer-search input {
+  font: inherit;
+  min-width: 0;
+  min-height: 36px;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  outline: none;
+  color: var(--text);
+}
+@media (max-width: 480px) {
+  .computer-access .access-presets button {
+    font-size: 12px;
+  }
+  .device-settings .device-tabs button {
+    padding-inline: 3px;
+  }
+  .device-settings .device-card {
+    gap: 8px;
+    padding: 12px;
+  }
+  .computer-approvals .computer-actions button {
+    padding-inline: 10px;
+  }
+  .computer-approvals .operation-preview p {
+    font-size: 12px;
+  }
+  .execution-picker .computer-search input {
+    font-size: 16px;
+  }
+}
+.computer-access:has(.access-heading) {
+  gap: 10px;
+}
+.computer-access .access-location {
+  padding-block: 9px;
+}
+.computer-access .access-location > div {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: 14px;
+}
+.computer-access .access-location > svg {
+  margin-top: 7px;
+}
+.computer-access .permission-more {
+  margin: 0;
+  padding: 6px 0;
+  min-height: 32px;
+  font-size: 13px;
+  justify-content: flex-start;
+}
+.computer-access .access-footer {
+  position: static;
+  background: transparent;
+}

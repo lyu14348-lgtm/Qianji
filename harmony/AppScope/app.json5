@@ -1,0 +1,10 @@
+{
+  "app": {
+    "bundleName": "org.example.qianji",
+    "vendor": "Qianji contributors",
+    "versionCode": 2132,
+    "versionName": "0.22.3",
+    "icon": "$media:app_icon",
+    "label": "$string:app_name"
+  }
+}

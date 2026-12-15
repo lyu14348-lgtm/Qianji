@@ -1,0 +1,27 @@
+{
+  "revision": 1,
+  "id": "structured-artifact-example",
+  "name": "Structured artifact example (replace with project checks)",
+  "sources": ["artifact.json"],
+  "maxBytes": 65536,
+  "maxFiles": 10,
+  "timeoutMs": 30000,
+  "checks": [
+    {
+      "id": "artifact",
+      "name": "Artifact size",
+      "kind": "artifact_check",
+      "path": "artifact.json",
+      "minBytes": 1,
+      "maxBytes": 65536
+    },
+    {
+      "id": "schema",
+      "name": "Expected structure",
+      "kind": "test",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "args": ["D:\\ThreeBodyChecks\\check-artifacts.mjs", "{{snapshot}}"],
+      "inputs": [{ "path": "D:\\ThreeBodyChecks\\check-artifacts.mjs" }]
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+/* Keep the live chat rule distinct from edits to a folder's defaults. */
+.computer-access .grant-chat-rule {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 15px;
+  background: rgba(var(--accent-rgb), 0.08);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.grant-chat-rule svg {
+  flex: none;
+  color: var(--computer-action);
+}
+.grant-chat-rule small,
+.grant-review .grant-subject small {
+  display: block;
+  font-size: 13px;
+  color: var(--computer-secondary);
+  line-height: 1.5;
+  margin-top: 3px;
+}
+.computer-access .access-option small,
+.computer-access .access-row-copy small {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.computer-access .access-option > span {
+  gap: 3px;
+}
+.computer-access .grant-folder-mode {
+  background: rgba(var(--accent-rgb), 0.04);
+}
+.computer-access .access-heading .access-status {
+  color: var(--computer-action);
+  text-align: center;
+  border-radius: 12px;
+}
+.computer-access .access-option input:not(:checked) {
+  background: color-mix(in srgb, var(--muted) 58%, var(--surface));
+}
+.computer-access .access-option:has(input:disabled) {
+  cursor: default;
+}
+.computer-access .access-danger {
+  color: #b12a42;
+}
+:root[data-mode="dark"] .computer-access .access-danger {
+  color: #ffa4b5;
+}
+.computer-access .access-footer {
+  gap: 8px 12px;
+}
+.computer-access .access-footer .grant-change-note {
+  flex: 0 0 100%;
+  margin: 0;
+  color: var(--computer-secondary);
+  line-height: 1.5;
+  font-size: 13px;
+}
+.computer-access .access-footer button {
+  min-height: 44px;
+}
+.computer-access .access-footer .primary {
+  flex: 1;
+  justify-content: center;
+  padding-inline: 12px;
+}
+/* Only the first step can stick. The decision is always after the risks. */
+@media (min-height: 540px) {
+  .sheet-body > .computer-access .access-footer[data-changed="true"] {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    border-top: 1px solid var(--line);
+    background: var(--overlay);
+    padding-block: 10px max(10px, env(safe-area-inset-bottom));
+  }
+  .sheet-body:has(> .computer-access .access-footer[data-changed="true"]) {
+    scroll-padding-block-end: 136px;
+  }
+}
+.computer-access[data-reviewing="true"] {
+  gap: 10px;
+}
+.computer-access[data-reviewing="true"] .access-feedback {
+  padding: 9px 12px;
+  line-height: 1.45;
+  color: var(--computer-action);
+}
+.computer-access[data-reviewing="true"] .computer-approvals {
+  gap: 8px;
+}
+.computer-approvals .grant-subject {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  min-width: 0;
+}
+.grant-subject > div {
+  flex: 1 1 165px;
+  min-width: 0;
+}
+.grant-subject .folder-path[open] {
+  flex-basis: 100%;
+}
+.computer-approvals .grant-review .grant-requested {
+  color: var(--computer-secondary);
+  margin-block: 3px 4px;
+  font-size: 13px;
+}
+.computer-approvals .grant-review .auto-approval-risk {
+  padding: 10px 12px;
+  line-height: 1.5;
+}
+.grant-review .auto-approval-risk strong {
+  margin-bottom: 4px;
+}
+.grant-review .auto-approval-risk svg {
+  flex: none;
+}
+.computer-approvals .grant-review .auto-approval-confirm {
+  min-height: 44px;
+  line-height: 1.5;
+}
+.grant-review .grant-decision button {
+  flex: 1 1 72px;
+  min-width: min(100%, 72px);
+  white-space: normal;
+}
+.grant-review .grant-decision .primary {
+  flex: 3 1 165px;
+  justify-content: center;
+}
+.computer-approvals .grant-review .grant-decision button {
+  min-height: 44px;
+}
+@media (max-width: 480px) {
+  .computer-access .access-footer .access-danger {
+    width: auto;
+    max-width: 44%;
+  }
+  .computer-access .access-footer .access-danger:only-child {
+    width: 100%;
+    max-width: none;
+  }
+  .computer-access .access-heading {
+    gap: 8px;
+  }
+  .computer-access .access-footer .primary {
+    width: auto;
+  }
+  .computer-access .access-options .grant-folder-mode > svg {
+    display: none;
+  }
+}
+@media (max-height: 760px) {
+  .sheet-body:has(> .computer-access[data-reviewing="true"]) {
+    padding-block-start: 10px;
+  }
+  .computer-access[data-reviewing="true"] .grant-review {
+    padding: 12px;
+  }
+}

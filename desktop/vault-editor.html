@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-src 'none'"
+    />
+    <title>千机</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 24px;
+        color: #1e3049;
+        background: #f6f8fc;
+        font:
+          14px/1.55 "Microsoft YaHei UI",
+          system-ui,
+          sans-serif;
+      }
+      h1 {
+        font-size: 21px;
+        margin: 0 0 6px;
+      }
+      small,
+      output,
+      p {
+        display: block;
+        color: #52657e;
+        overflow-wrap: anywhere;
+      }
+      p {
+        margin: 4px 0 12px;
+      }
+      strong {
+        font-weight: 600;
+        color: #125fb7;
+      }
+      label {
+        display: block;
+        margin: 10px 0;
+      }
+      input {
+        width: 100%;
+        padding: 10px;
+        margin: 4px 0;
+        border: 1px solid #c4d0de;
+        border-radius: 9px;
+        font: inherit;
+        color: inherit;
+        outline-color: #297be1;
+      }
+      label:last-of-type {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        flex: none;
+        accent-color: #155fbe;
+      }
+      button {
+        padding: 10px 16px;
+        border: none;
+        border-radius: 10px;
+        background: #e1e9f4;
+        color: #283a55;
+        font: inherit;
+        cursor: pointer;
+      }
+      button[type="submit"] {
+        background: #135fbe;
+        color: white;
+      }
+      footer {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+        margin-top: 14px;
+      }
+      output {
+        margin-bottom: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <main hidden>
+      <h1></h1>
+      <strong></strong><output></output>
+      <form autocomplete="off">
+        <label
+          ><span></span
+          ><input
+            required
+            id="path"
+            value="/"
+            pattern="/[a-zA-Z0-9_.\/~%\-]{0,255}"
+            maxlength="256"
+            spellcheck="false"
+        /></label>
+        <label
+          ><span></span
+          ><input
+            required
+            id="name"
+            autocomplete="off"
+            maxlength="254"
+            spellcheck="false"
+        /></label>
+        <label
+          ><span></span
+          ><input
+            required
+            id="password"
+            type="password"
+            autocomplete="new-password"
+            maxlength="1024"
+            spellcheck="false"
+        /></label>
+        <label><input id="delegate" type="checkbox" /><span></span></label>
+        <small></small>
+        <footer>
+          <button type="button"></button><button type="submit"></button>
+        </footer>
+      </form>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,241 @@
+:root[data-mode="light"][data-theme="classic"],
+:root[data-mode="light"] .theme-sample[data-theme="classic"] {
+  --theme-bg: #e9f1ff;
+  --theme-rail: #d3e5fd;
+  --theme-panel: #f6faff;
+  --theme-surface: #ffffff;
+  --theme-selected: #d6e8ff;
+  --theme-text: #192637;
+  --theme-muted: #536982;
+  --theme-ink: #1864d6;
+}
+:root[data-mode="dark"][data-theme="classic"],
+:root[data-mode="dark"] .theme-sample[data-theme="classic"] {
+  --theme-bg: #111925;
+  --theme-rail: #192537;
+  --theme-panel: #1c293b;
+  --theme-surface: #293950;
+  --theme-selected: #284772;
+  --theme-text: #edf2fb;
+  --theme-muted: #aebfd5;
+  --theme-ink: #93bcff;
+}
+:root[data-mode="light"][data-theme="apricot"],
+:root[data-mode="light"] .theme-sample[data-theme="apricot"] {
+  --theme-bg: #faedda;
+  --theme-rail: #eed4b2;
+  --theme-panel: #fff6e7;
+  --theme-surface: #fffbf4;
+  --theme-selected: #f9d3ac;
+  --theme-text: #432d20;
+  --theme-muted: #795c47;
+  --theme-ink: #ad501b;
+}
+:root[data-mode="dark"][data-theme="apricot"],
+:root[data-mode="dark"] .theme-sample[data-theme="apricot"] {
+  --theme-bg: #241c18;
+  --theme-rail: #37261b;
+  --theme-panel: #30231c;
+  --theme-surface: #443125;
+  --theme-selected: #633d21;
+  --theme-text: #fff2df;
+  --theme-muted: #d8bca6;
+  --theme-ink: #ffb679;
+}
+:root[data-mode="light"][data-theme="grove"],
+:root[data-mode="light"] .theme-sample[data-theme="grove"] {
+  --theme-bg: #e0eee1;
+  --theme-rail: #c3dec9;
+  --theme-panel: #eff8ee;
+  --theme-surface: #f9fff6;
+  --theme-selected: #bde4cd;
+  --theme-text: #17372a;
+  --theme-muted: #496852;
+  --theme-ink: #137862;
+}
+:root[data-mode="dark"][data-theme="grove"],
+:root[data-mode="dark"] .theme-sample[data-theme="grove"] {
+  --theme-bg: #10251f;
+  --theme-rail: #143128;
+  --theme-panel: #1a3028;
+  --theme-surface: #243f34;
+  --theme-selected: #235842;
+  --theme-text: #ecfaf1;
+  --theme-muted: #a7cdb6;
+  --theme-ink: #7fe1b5;
+}
+:root[data-mode="light"][data-theme="wisteria"],
+:root[data-mode="light"] .theme-sample[data-theme="wisteria"] {
+  --theme-bg: #ece5fa;
+  --theme-rail: #d8c9f4;
+  --theme-panel: #f6f1ff;
+  --theme-surface: #fdfaff;
+  --theme-selected: #ddcdfb;
+  --theme-text: #33274b;
+  --theme-muted: #675581;
+  --theme-ink: #7950be;
+}
+:root[data-mode="dark"][data-theme="wisteria"],
+:root[data-mode="dark"] .theme-sample[data-theme="wisteria"] {
+  --theme-bg: #211b32;
+  --theme-rail: #302448;
+  --theme-panel: #2b2240;
+  --theme-surface: #40325a;
+  --theme-selected: #553c7e;
+  --theme-text: #f6f0ff;
+  --theme-muted: #c9b7df;
+  --theme-ink: #cfadff;
+}
+:root[data-mode="light"][data-theme="bay"],
+:root[data-mode="light"] .theme-sample[data-theme="bay"] {
+  --theme-bg: #daeff2;
+  --theme-rail: #b5dce3;
+  --theme-panel: #ebf8fa;
+  --theme-surface: #f7feff;
+  --theme-selected: #ade3e6;
+  --theme-text: #143543;
+  --theme-muted: #446877;
+  --theme-ink: #007582;
+}
+:root[data-mode="dark"][data-theme="bay"],
+:root[data-mode="dark"] .theme-sample[data-theme="bay"] {
+  --theme-bg: #0a202e;
+  --theme-rail: #0f3345;
+  --theme-panel: #132e3c;
+  --theme-surface: #1c4353;
+  --theme-selected: #15566b;
+  --theme-text: #e8f9ff;
+  --theme-muted: #a3cbd6;
+  --theme-ink: #72d9e5;
+}
+:root[data-mode="light"][data-theme="peony"],
+:root[data-mode="light"] .theme-sample[data-theme="peony"] {
+  --theme-bg: #fae6ec;
+  --theme-rail: #efcad8;
+  --theme-panel: #fff2f5;
+  --theme-surface: #fffbfc;
+  --theme-selected: #f5ccdd;
+  --theme-text: #472435;
+  --theme-muted: #79536a;
+  --theme-ink: #b13f6d;
+}
+:root[data-mode="dark"][data-theme="peony"],
+:root[data-mode="dark"] .theme-sample[data-theme="peony"] {
+  --theme-bg: #291a26;
+  --theme-rail: #402333;
+  --theme-panel: #372432;
+  --theme-surface: #4b3040;
+  --theme-selected: #6c3351;
+  --theme-text: #fff1f6;
+  --theme-muted: #dfb3c6;
+  --theme-ink: #ffabca;
+}
+:root[data-theme]:not([data-theme="classic"]) {
+  --bg: var(--theme-bg);
+  --panel: var(--theme-panel);
+  --rail: var(--theme-rail);
+  --surface: var(--theme-surface);
+  --overlay: var(--theme-panel);
+  --text: var(--theme-text);
+  --muted: var(--theme-muted);
+  --selected: var(--theme-selected);
+  --muted-link: var(--theme-ink);
+  --line: color-mix(in srgb, var(--text) 14%, transparent);
+  --glass-border: color-mix(in srgb, var(--text) 9%, transparent);
+  color: var(--text);
+  background: var(--bg);
+}
+:root[data-theme]:not([data-theme="classic"])
+  :is(.message-log, .composer-section) {
+  background: var(--bg);
+}
+:root[data-theme]:not([data-theme="classic"])
+  .message:not(.mine)
+  .message-bubble {
+  background: var(--surface);
+  border-radius: 4px 17px 17px;
+  padding: 10px 15px;
+}
+:root[data-theme]:not([data-theme="classic"]) .mine .message-bubble {
+  background: var(--selected);
+}
+.theme-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.theme-gallery button {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  border-radius: 14px;
+  padding: 5px 5px 8px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  background: var(--surface);
+}
+.theme-gallery button:hover {
+  border-color: var(--muted);
+}
+.theme-gallery button[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.theme-gallery button > span:last-child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.theme-gallery svg {
+  color: var(--theme-ink);
+}
+.theme-sample {
+  display: block;
+  position: relative;
+  height: 62px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--theme-bg);
+}
+.theme-sample i {
+  position: absolute;
+  border-radius: 6px;
+}
+.theme-sample i:nth-child(1) {
+  background: var(--theme-rail);
+  inset: 0 78% 0 0;
+  border-radius: 0;
+}
+.theme-sample i:nth-child(1):after {
+  content: "";
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin: 8px auto;
+  background: var(--theme-ink);
+}
+.theme-sample i:nth-child(2) {
+  background: var(--theme-surface);
+  inset: 16% 30% 65% 30%;
+}
+.theme-sample i:nth-child(3) {
+  background: var(--theme-selected);
+  inset: 41% 7% 39% 54%;
+}
+.theme-sample i:nth-child(4) {
+  background: var(--theme-surface);
+  inset: 74% 7% 11% 30%;
+}
+@media (max-width: 400px) {
+  .theme-gallery {
+    gap: 6px;
+  }
+  .theme-gallery button {
+    font-size: 12px;
+  }
+  .theme-sample {
+    height: 52px;
+  }
+}

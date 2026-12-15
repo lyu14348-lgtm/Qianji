@@ -1,0 +1,9 @@
+{
+  "modelVersion": "6.0.0",
+  "name": "qianji-community",
+  "version": "0.22.3",
+  "description": "Qianji native HarmonyOS client",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "dependencies": {},
+  "devDependencies": {}
+}

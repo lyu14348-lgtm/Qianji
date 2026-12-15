@@ -1,0 +1,78 @@
+.sync-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sync-summary {
+  text-align: center;
+  padding: 28px 16px 24px;
+}
+.sync-symbol {
+  display: inline-grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 22px;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.sync-summary h3 {
+  margin: 18px 0 8px;
+  font-size: 20px;
+}
+.sync-summary p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 0 auto;
+  max-width: 320px;
+}
+.sync-summary small {
+  display: block;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.sync-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 54px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+  color: var(--text);
+}
+.sync-row span {
+  flex: 1;
+  text-align: left;
+  font-size: 14px;
+}
+.sync-secondary {
+  align-self: center;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 12px;
+}
+.sync-advanced {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.sync-advanced input {
+  width: 100%;
+}
+.sync-advanced form {
+  display: grid;
+  gap: 18px;
+}
+.sync-advanced .section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sync-advanced .section-heading button {
+  color: var(--muted);
+  font-size: 12px;
+}

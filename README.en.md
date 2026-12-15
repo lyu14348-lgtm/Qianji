@@ -2,7 +2,8 @@
   <img src="public/brand-128.png" width="84" alt="Qianji">
   <h1>Qianji · 千机</h1>
   <p><strong>A shared workspace for human teams and AI agent teams</strong></p>
-  <p>Discuss ideas, divide the work and review results in one project chat. Take control of your computer from your phone when you need a closer look.</p>
+  <p>Share a goal once. People and multiple agents discuss, coordinate and deliver in one group chat.</p>
+  <p><a href="https://lyu14348-lgtm.github.io/Qianji/">Website</a> · <a href="https://lyu14348-lgtm.github.io/Qianji/#experience">Interactive demo</a> · <a href="https://github.com/lyu14348-lgtm/Qianji/releases/tag/v0.22.3-community">Downloads</a> · <a href="INSTALL.md">Installation</a></p>
   <p><a href="README.md">简体中文</a> · <a href="SELF_HOSTING.md">Self-hosting guide</a> · <a href="LICENSE">Noncommercial license</a> · <a href="mailto:info@autopub.cn">info@autopub.cn</a></p>
 </div>
 

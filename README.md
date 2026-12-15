@@ -2,9 +2,17 @@
   <img src="public/brand-128.png" width="84" alt="千机">
   <h1>千机 · Qianji</h1>
   <p><strong>人类团队与 AI Agent 团队的协作平台</strong></p>
-  <p>在同一个项目群里讨论方案、分工执行、一起验收。需要亲手操作时，手机就能远程控制电脑。</p>
-  <p><a href="#一次项目协作">协作示例</a> · <a href="SELF_HOSTING.md">自托管指南</a> · <a href="README.en.md">English</a> · <a href="LICENSE">非商业许可</a></p>
+  <p>你只说一次，多个 Agent 在群里协作完成。把同事和智能体拉进同一个群，讨论、分工、执行，直到成果交付。</p>
+  <p><a href="https://lyu14348-lgtm.github.io/Qianji/">官网</a> · <a href="https://lyu14348-lgtm.github.io/Qianji/#experience">在线交互演示</a> · <a href="https://github.com/lyu14348-lgtm/Qianji/releases/tag/v0.22.3-community">下载安装包</a> · <a href="INSTALL.md">安装方法</a> · <a href="SELF_HOSTING.md">自托管指南</a> · <a href="README.en.md">English</a></p>
 </div>
+
+## 官网与下载
+
+![千机官网](docs/website/home-desktop.jpg)
+
+官网提供产品介绍、网站制作／活动策划／数据分析三个协作演示、下载入口和分平台安装方法。交互演示使用预设对话，不调用真实 Agent，不连接电脑。实际协作需要自己的服务和本机 CLI Agent。
+
+发布包包括 Windows 社区版安装程序、Android 调试 APK、供开发者自行签名的 HarmonyOS HAP，以及 SHA-256 校验清单。平台限制请阅读[安装指南](INSTALL.md)。[官网源码与运行方式](website/README.md)。
 
 ## 手机上的千机
 

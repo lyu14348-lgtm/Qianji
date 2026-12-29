@@ -5,23 +5,23 @@ import { Attachment, AvatarBody, Ok } from './Models';
 import { util } from '@kit.ArkTS';
 import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 
-function readFile(uri: string, limit: number): ArrayBuffer {
+async function readFile(uri: string, limit: number): Promise<ArrayBuffer> {
   try {
-    const file = fs.openSync(uri, fs.OpenMode.READ_ONLY);
+    const file = await fs.open(uri, fs.OpenMode.READ_ONLY);
     try {
-      const size = fs.statSync(file.fd).size;
+      const size = (await fs.stat(file.fd)).size;
       if (size < 1 || size > limit) throw new Error('The file is empty or exceeds the size limit.');
       const buffer = new ArrayBuffer(size);
       let offset = 0;
       while (offset < size) {
         const chunk = new ArrayBuffer(size - offset);
-        const read = fs.readSync(file.fd, chunk);
+        const read = await fs.read(file.fd, chunk);
         if (!read) throw new Error('The selected file changed while reading.');
         new Uint8Array(buffer).set(new Uint8Array(chunk, 0, read), offset);
         offset += read;
       }
       return buffer;
-    } finally { fs.closeSync(file); }
+    } finally { await fs.close(file); }
   } catch (error) {
     throw new Error('无法读取文件。' + (error as Error).message);
   }
@@ -54,7 +54,7 @@ export async function uploadFile(context: common.UIAbilityContext, api: NativeAp
   const uris = await dialog.select({ maxSelectNumber: 1 });
   if (!uris.length) return undefined;
   const name = decodeURIComponent(uris[0].split('/').pop() || 'file');
-  const data = readFile(uris[0], 10 * 1024 * 1024);
+  const data = await readFile(uris[0], 10 * 1024 * 1024);
   const response = await api.request('/channels/' + channel + '/files', 'POST', data, name);
   return response.toJSON() as Attachment;
 }
@@ -62,7 +62,8 @@ export async function changeAvatar(context: common.UIAbilityContext, api: Native
   const dialog = new picker.DocumentViewPicker(context);
   const uris = await dialog.select({ maxSelectNumber: 1, fileSuffixFilters: ['Images|.png,.jpg,.jpeg,.webp'] });
   if (!uris.length) return;
-  const body: AvatarBody = { base64: new util.Base64Helper().encodeToStringSync(new Uint8Array(readFile(uris[0], 1048576))) };
+  const data = await readFile(uris[0], 1048576);
+  const body: AvatarBody = { base64: new util.Base64Helper().encodeToStringSync(new Uint8Array(data)) };
   await api.json<Ok>('/account/avatar', 'PUT', body);
 }
 export class AttachmentIntegrityError extends Error {

@@ -9,6 +9,23 @@ interface ReadBody {keys:string[];}
 interface AllReadBody {all:boolean;}
 interface Ok {ok:boolean;}
 interface ReadResult { unread:number; marked:number; }
+class HistoryDataSource implements IDataSource {
+ private rows:HistoryNotice[]=[];
+ private listeners:DataChangeListener[]=[];
+ totalCount():number{return this.rows.length;}
+ getData(index:number):HistoryNotice{return this.rows[index];}
+ registerDataChangeListener(listener:DataChangeListener):void{
+   if(!this.listeners.includes(listener))this.listeners.push(listener);
+ }
+ unregisterDataChangeListener(listener:DataChangeListener):void{
+   const index=this.listeners.indexOf(listener);
+   if(index>=0)this.listeners.splice(index,1);
+ }
+ replace(rows:HistoryNotice[]):void{
+   this.rows=rows;
+   this.listeners.forEach((listener:DataChangeListener)=>listener.onDataReloaded());
+ }
+}
 @Component
 export struct NativeNotificationHistory {
  api:NativeApi=new NativeApi(new LocalStore());
@@ -21,6 +38,7 @@ export struct NativeNotificationHistory {
  @Prop pendingCount:number=0;
  @Prop offerSystemAlerts:boolean=false;
  onPhoneSettings:()=>void=()=>{};
+ private history:HistoryDataSource=new HistoryDataSource();
  @State private items:HistoryNotice[]=[];
  @State private next:string='';
  @State private unread:number=0;
@@ -75,6 +93,10 @@ export struct NativeNotificationHistory {
  private matches(n:HistoryNotice):boolean{
    return ['friend','access','operation'].includes(n.type)&&(this.filter==='all'||(this.filter==='read'?!!n.is_read:!n.is_read));
  }
+ private replaceItems(items:HistoryNotice[]):void{
+   this.items=items;
+   this.history.replace(items);
+ }
  private async load():Promise<void>{
    const request=++this.revision;
    try{
@@ -86,7 +108,7 @@ export struct NativeNotificationHistory {
        items=items.concat(p.items.filter((n:HistoryNotice)=>this.matches(n)));
      }
      if(!this.active||this.revision!==request)return;
-     this.items=items;this.next=p.next||'';this.unread=p.unread;this.loading=false;
+     this.replaceItems(items);this.next=p.next||'';this.unread=p.unread;this.loading=false;
      const current=this.selected;
      if(current&&this.showDetail){
        const detail=await this.api.json<HistoryPage>('/notification-history?key='+encodeURIComponent(current.key));
@@ -106,7 +128,7 @@ export struct NativeNotificationHistory {
  aboutToDisappear():void{this.active=false;this.revision++;if(this.timer>=0)clearInterval(this.timer);}
  private changeFilter(value:string):void{
    if(this.filter===value||this.busy)return;
-   this.filter=value;this.limit=30;this.items=[];this.next='';this.loading=true;this.load();
+   this.filter=value;this.limit=30;this.replaceItems([]);this.next='';this.loading=true;this.load();
  }
  private async open(n:HistoryNotice):Promise<void>{
    if(this.busy)return;
@@ -300,7 +322,7 @@ export struct NativeNotificationHistory {
          this.empty()
        }else{
          List({space:10}){
-           ForEach(this.items,(n:HistoryNotice)=>{ListItem(){this.entry(n)}},(n:HistoryNotice)=>n.key+n.status+n.is_read.toString()+(n.resolved?'closed':'open')+this.context(n))
+           LazyForEach(this.history,(n:HistoryNotice)=>{ListItem(){this.entry(n)}},(n:HistoryNotice)=>n.key+n.status+n.is_read.toString()+(n.resolved?'closed':'open')+this.context(n))
            if(this.next){ListItem(){
              Button(this.text('加载更早通知','Load earlier notifications')).fontSize(14).fontColor(this.link())
                .height(48).backgroundColor(Color.Transparent).width('100%').onClick(()=>{this.limit=this.items.length+30;this.load();})

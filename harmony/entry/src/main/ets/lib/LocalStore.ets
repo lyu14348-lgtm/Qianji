@@ -8,6 +8,7 @@ import { NativeSettings, SessionSecret, CacheEnvelope } from './Models';
 
 export class LocalStore {
   private prefs?: preferences.Preferences;
+  private cacheTail: Promise<void> = Promise.resolve();
   private filesDir: string = '';
   private encoder: util.TextEncoder = new util.TextEncoder();
   private decoder: util.TextDecoder = util.TextDecoder.create('utf-8');
@@ -96,10 +97,16 @@ export class LocalStore {
     if (!/^[a-z0-9-]{1,75}$/.test(key)) throw new Error('Invalid local cache key');
     if (!this.filesDir) throw new Error('本机存储尚未就绪，请重新打开千机。');
     const path = this.filesDir + '/tb-' + key + '.json';
+    // Preserve call order even when a preference write is not awaited.
+    const result = this.cacheTail.then(() => this.accessCache(path, scope, value));
+    this.cacheTail = result.then((): void => {}, (): void => {});
+    return result;
+  }
+  private async accessCache(path: string, scope: string, value?: string): Promise<string> {
     if (value === undefined) {
       try {
-        if (!fs.accessSync(path)) return '';
-        const envelope = JSON.parse(fs.readTextSync(path)) as CacheEnvelope;
+        if (!(await fs.access(path))) return '';
+        const envelope = JSON.parse(await fs.readText(path)) as CacheEnvelope;
         return envelope.scope === scope ? envelope.value : '';
       } catch (error) {
         throw new Error('无法读取离线内容。' + (error as Error).message);
@@ -108,16 +115,16 @@ export class LocalStore {
     const temp = path + '.' + util.generateRandomUUID(true) + '.tmp';
     const envelope: CacheEnvelope = { scope, value };
     try {
-      const file = fs.openSync(temp, fs.OpenMode.CREATE | fs.OpenMode.WRITE_ONLY | fs.OpenMode.TRUNC);
+      const file = await fs.open(temp, fs.OpenMode.CREATE | fs.OpenMode.WRITE_ONLY | fs.OpenMode.TRUNC);
       try {
         const payload = this.encoder.encodeInto(JSON.stringify(envelope)).buffer;
-        if (fs.writeSync(file.fd, payload) !== payload.byteLength) throw new Error('离线内容写入不完整。');
-        fs.fsyncSync(file.fd);
-      } finally { fs.closeSync(file); }
-      fs.renameSync(temp, path);
+        if ((await fs.write(file.fd, payload)) !== payload.byteLength) throw new Error('离线内容写入不完整。');
+        await fs.fsync(file.fd);
+      } finally { await fs.close(file); }
+      await fs.rename(temp, path);
       return value;
     } catch (error) {
-      try { if (fs.accessSync(temp)) fs.unlinkSync(temp); } catch { /* Keep the original write error. */ }
+      try { if (await fs.access(temp)) await fs.unlink(temp); } catch { /* Keep the original write error. */ }
       throw error as Error;
     }
   }
